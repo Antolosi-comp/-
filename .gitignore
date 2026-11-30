@@ -1,0 +1,10 @@
+.godot/
+.import/
+releases/
+builds/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.keystore
+*.jks
