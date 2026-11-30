@@ -10,7 +10,8 @@ func _run() -> void:
 	if game == null or settings == null or input == null:
 		_fail("Autoloads not loaded")
 		return
-	if not InputMap.has_action(&"pause_game") or InputMap.action_get_events(&"move_forward").size() != 2:
+	var movement_keys := InputMap.action_get_events(&"move_forward").filter(func(event: InputEvent) -> bool: return event is InputEventKey)
+	if not InputMap.has_action(&"pause_game") or movement_keys.size() != 2:
 		_fail("Default keyboard bindings not registered")
 		return
 	Input.action_press(&"move_forward")

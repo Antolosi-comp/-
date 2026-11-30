@@ -2,7 +2,7 @@ config_version=5
 
 [application]
 config/name="Coastal City"
-run/main_scene="res://scenes/world/test_block.tscn"
+run/main_scene="res://scenes/player/playground.tscn"
 config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [autoload]

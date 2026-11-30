@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/playground.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/test_block.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/ui/touch_hud.gd" id="3"]
+
+[sub_resource type="SphereShape3D" id="CameraProbe"]
+radius = 0.24
+
+[node name="Playground" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Block" parent="." instance=ExtResource("2")]
+demo_mode = false
+
+[node name="Rig" type="Node3D" parent="."]
+
+[node name="Shoulder" type="SpringArm3D" parent="Rig"]
+position = Vector3(0.36, 0, 0)
+shape = SubResource("CameraProbe")
+spring_length = 4.3
+margin = 0.09
+
+[node name="ThirdPerson" type="Camera3D" parent="Rig/Shoulder"]
+fov = 65.0
+near = 0.06
+
+[node name="Bodycam" type="Camera3D" parent="Rig"]
+position = Vector3(0, -0.14, -0.18)
+fov = 88.0
+near = 0.05
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="Overlay" type="Control" parent="HUD"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")

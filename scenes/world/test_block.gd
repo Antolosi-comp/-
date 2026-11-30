@@ -17,6 +17,7 @@ const LOD_MID: float = 57.0
 @onready var caption: Label = $HUD/Layout/Panel/Stack/Caption
 
 var overview: bool = true
+@export var demo_mode: bool = true
 
 func _ready() -> void:
 	for x: float in [-12.0, 0.0, 12.0, 24.0]:
@@ -31,8 +32,12 @@ func _ready() -> void:
 	_place("palm", Vector3(19, 0.12, -6.3), 119)
 	_place("coupe", Vector3(-3, 0, 2), 90)
 	_place("pedestrian", Vector3(-1.7, 0.12, 4.55), -35)
-	GameManager.pause_changed.connect(_update_caption)
-	_update_camera()
+	if demo_mode:
+		GameManager.pause_changed.connect(_update_caption)
+		_update_camera()
+	else:
+		$HUD.hide()
+		set_process_unhandled_key_input(false)
 
 func _place(key: String, where: Vector3, yaw: float = 0.0) -> void:
 	var asset: Node3D = Node3D.new()
