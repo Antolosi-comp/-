@@ -12,6 +12,7 @@ const BINDINGS: Dictionary = {
 	&"crouch": [KEY_CTRL],
 	&"switch_camera": [KEY_C],
 	&"switch_hero": [KEY_TAB],
+	&"interact": [KEY_E],
 }
 
 const PAD := {
@@ -24,6 +25,7 @@ const PAD_BUTTONS := {
 	&"jump": JOY_BUTTON_A, &"crouch": JOY_BUTTON_B, &"switch_hero": JOY_BUTTON_Y,
 	&"switch_camera": JOY_BUTTON_RIGHT_SHOULDER, &"sprint": JOY_BUTTON_LEFT_STICK,
 	&"pause_game": JOY_BUTTON_START,
+	&"interact": JOY_BUTTON_X,
 }
 
 func _ready() -> void:

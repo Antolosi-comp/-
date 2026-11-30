@@ -24,7 +24,7 @@ func setup(where: Vector3, color: Color) -> void:
 	spawn = where
 	position = where
 	collision_layer = HEROES
-	collision_mask = WORLD | HEROES
+	collision_mask = WORLD | HEROES | 4
 	floor_snap_length = 0.28
 	capsule.radius = RADIUS
 	collider.shape = capsule

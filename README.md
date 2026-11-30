@@ -1,6 +1,6 @@
-# Coastal City — Stage 3
+# Coastal City — Stage 4
 
-Open `project.godot` in Godot and run the main scene. Play as Mara or Nico; they keep independent position, camera angles, inventory data and stance during the session. Save/load across sessions and an inventory UI are not included. The parked car and background pedestrian remain static.
+Open `project.godot` in Godot and run the main scene. Play as Mara or Nico; they keep independent position, camera angles, inventory data and stance during the session. Save/load across sessions and an inventory UI are not included. The background pedestrian is still static.
 
 | Action | Keyboard / mouse | Gamepad | Touch |
 | --- | --- | --- | --- |
@@ -10,11 +10,19 @@ Open `project.godot` in Godot and run the main scene. Play as Mara or Nico; they
 | Crouch / stand | Ctrl | B (east) | DUCK / STAND |
 | Shoulder camera / Bodycam | C | RB | CAM |
 | Switch Mara / Nico | Tab | Y (north) | HERO |
+| Enter or exit coupe / buy item | E | X (west) | USE |
+| Handbrake / drift (in coupe) | Hold Space | Hold A (south) | Hold BRAKE |
 | Pause / resume | Esc | Start | II |
 
 Jump toward the low crate beyond the south sidewalk to vault it. Follow the ramp south of the block into the test lagoon to swim. The shoulder camera retracts near walls. The original Stage 2 overview is available by running `scenes/world/test_block.tscn` directly.
 
 The touch overlay appears automatically on mobile or on touch-capable displays. Run `godot --path . -- --touch` to display it on a desktop. Verification uses simulated multitouch and gamepad events; physical mobile devices and gamepads have not been tested.
+
+## Drive or visit Tideline Market
+
+Approach the orange coupe just north of Mara's starting spot. Use the interaction prompt to enter, then use the movement controls to steer, accelerate and brake/reverse. Hold the handbrake while turning to drift. **C** switches between chase and hood cameras. Slow down before stepping out; the game checks both sides for a clear exit. Hard collisions bend the hood, darken the paint and reduce top speed. The engine synthesizes its own audio as speed changes.
+
+Across the street, walk through the open doorway under the striped awning. Buy a **$5 snack** at the checkout or **$3 water** from the coral vending machine. Each hero starts with $20 and keeps their own purchases for the session. Items are not yet consumable.
 
 ## Asset pipeline
 
@@ -36,7 +44,8 @@ The downloader accepts self-contained GLB, geometry-only OBJ (converted using Bl
     godot --headless --path . --script res://tests/smoke.gd
     godot --headless --path . --script res://tests/block.gd
     godot --headless --path . --script res://tests/player.gd
+    godot --headless --path . --script res://tests/activities.gd
     python3 -m unittest discover -s tests -p 'test_*.py'
-    python3 tools/pack_zip.py --stage 3
+    python3 tools/pack_zip.py --stage 4
 
-Commit the project changes before packaging. The archive is written to releases/gta6_godot_stage_3.zip; it excludes Git metadata and editor caches. Extract it before opening project.godot.
+Commit the project changes before packaging. The archive is written to releases/gta6_godot_stage_4.zip; it excludes Git metadata and editor caches. Extract it before opening project.godot.

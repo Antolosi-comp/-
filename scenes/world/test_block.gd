@@ -25,12 +25,14 @@ func _ready() -> void:
 		_place("sidewalk", Vector3(x, 0, -5.5), 90)
 		_place("sidewalk", Vector3(x, 0, 5.5), -90)
 	_place("deco_hotel", Vector3(-8, 0, -10.7))
-	_place("corner_market", Vector3(2, 0, -10.7))
+	if demo_mode:
+		_place("corner_market", Vector3(2, 0, -10.7))
 	_place("coastal_tower", Vector3(12, 0, -11.1))
 	for x: float in [-13.0, -1.0, 9.0, 19.0]:
 		_place("palm", Vector3(x, 0.12, 5.8), x * 17.0)
 	_place("palm", Vector3(19, 0.12, -6.3), 119)
-	_place("coupe", Vector3(-3, 0, 2), 90)
+	if demo_mode:
+		_place("coupe", Vector3(-3, 0, 2), 90)
 	_place("pedestrian", Vector3(-1.7, 0.12, 4.55), -35)
 	if demo_mode:
 		GameManager.pause_changed.connect(_update_caption)
